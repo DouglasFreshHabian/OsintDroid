@@ -16,26 +16,29 @@ BOLD="\e[1m"
 
 # --- Banner ---
 banner() {
-    color_code=$GREEN
+    color_code=$RED
 
     # Print the banner
     echo -e "${color_code}"
     cat << "EOF"
-
-⣿⣿⣿⣿⣿⣿⣧⠻⣿⣿⠿⠿⠿⢿⣿⠟⣼⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⠟⠃⠁⠀⠀⠀⠀⠀⠀⠘⠻⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⡿⠃⠀⣴⡄⠀⠀⠀⠀⠀⣴⡆⠀⠘⢿⣿⣿⣿⣿
-⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿
-⣿⠿⢿⣿⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⣿⡿⠿⣿
-⡇⠀⠀⣿  OsintDroid  ⠀⣿⠀⠀⢸
-⡇⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⢸
-⡇⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⢸
-⡇⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⢸
-⣧⣤⣤⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣤⣤⣼
-⣿⣿⣿⣿⣶⣤⡄⠀⠀⠀⣤⣤⣤⠀⠀⠀⢠⣤⣴⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⣿⣿⣿⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣤⣤⣴⣿⣿⣿⣦⣤⣤⣾⣿⣿⣿⣿⣿⣿
-
+         -o          o-
+          +hydNNNNdyh+
+        +mMMMMMMMMMMMMm+
+      `dMMm:NMMMMMMN:mMMd`
+      hMMMMMMMMMMMMMMMMMMh
+  ..  yyyyyyyyyyyyyyyyyyyy  ..
+.mMMm`MMMMMMMMMMMMMMMMMMMM`mMMm.
+:MMMM-MMM OSINT DROID MMMM-MMMM:
+:MMMM-MMMMMMMMMMMMMMMMMMMM-MMMM:
+:MMMM-MMMMMMMMMMMMMMMMMMMM-MMMM:
+:MMMM-MMMMMMMMMMMMMMMMMMMM-MMMM:
+-MMMM-MMMMMMMMMMMMMMMMMMMM-MMMM-
+ +yy+ MMMMMMMMMMMMMMMMMMMM +yy+
+      mMMMMMMMMMMMMMMMMMMm
+      `/++MMMMh++hMMMM++/`
+          MMMMo  oMMMM
+          MMMMo  oMMMM
+          oNMm-  -mMNs
 EOF
     echo -e "${RESET}"  # Reset color
 }
@@ -123,6 +126,81 @@ option_9() {
     echo -e "${GREEN}Secret code dump complete.${RESET}"
 }
 
+option_18() {
+    clear
+
+    echo -e "${GREEN}"
+    cat << "EOF"
+
+ ██████╗ ███████╗██╗   ██╗
+ ██╔══██╗██╔════╝██║   ██║
+ ██║  ██║█████╗  ██║   ██║
+ ██║  ██║██╔══╝  ╚██╗ ██╔╝
+ ██████╔╝███████╗ ╚████╔╝
+ ╚═════╝ ╚══════╝  ╚═══╝
+
+EOF
+
+    echo -e "${CYAN}Developer Mode Enabled${RESET}"
+    echo
+
+    adb shell getprop | less
+}
+
+option_33() {
+    clear
+    echo -e "${CYAN}Android Matrix Mode Activated...${RESET}"
+    echo
+    echo -e "${YELLOW}Press Ctrl+C to exit.${RESET}"
+    echo
+    adb logcat --format=color
+}
+
+option_66() {
+    clear
+    echo -e "${CYAN}Hidden mode unlocked...${RESET}"
+    echo
+    echo "https://www.youtube.com/@DouglasHabian-tq5ck" | qr --ascii
+    echo
+}
+
+option_99() {
+    clear
+    echo -e "${CYAN}Android Device Fingerprint${RESET}"
+    echo
+
+    adb shell getprop ro.product.manufacturer
+    adb shell getprop ro.product.model
+    adb shell getprop ro.build.version.release
+    adb shell getprop ro.build.fingerprint
+
+    echo
+}
+
+option_000() {
+    clear
+
+    echo -e "${CYAN}Fresh Forensics Elite Mode${RESET}"
+    echo
+
+    echo "Connected Devices:"
+    adb devices
+
+    echo
+    echo "Android Version:"
+    adb shell getprop ro.build.version.release
+
+    echo
+    echo "Boot Count:"
+    adb shell settings list global | grep boot_count
+
+    echo
+    echo "Battery:"
+    adb shell dumpsys battery | grep level
+
+    echo
+}
+
 # --- Main Loop ---
 while true; do
     banner
@@ -139,6 +217,11 @@ while true; do
         7) option_7; read -p "Press Enter to continue..." ;;
         8) option_8; read -p "Press Enter to continue..." ;;
         9) option_9; read -p "Press Enter to continue..." ;;
+        18) option_18; read -p "Press Enter to continue..." ;;
+       33) option_33; read -p "Press Enter to continue..." ;;
+       66) option_66; read -p "Press Enter to continue..." ;;
+       99) option_99; read -p "Press Enter to continue..." ;;
+       000) option_000; read -p "Press Enter to continue..." ;;
         0) echo -e "${GREEN}Exiting.${RESET}"; exit 0 ;;
         *) echo -e "${RED}Invalid option.${RESET}"; sleep 1 ;;
     esac
